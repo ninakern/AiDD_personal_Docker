@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ title }} · Nina Kern</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="{{ url_for('static', filename='css/styles.css') }}" rel="stylesheet">
+  <!-- Confetti CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js" defer></script>
+  <script src="{{ url_for('static', filename='js/script.js') }}" defer></script>
+</head>
+<body>
+<canvas id="confetti-canvas"></canvas>
+<header class="site-header">
+  <div class="container">
+    <div class="brand">
+      <div class="dot" aria-hidden="true"></div>
+      <h1>Nina Kern</h1>
+    </div>
+    <nav aria-label="Primary">
+      <ul>
+        <li><a href="{{ url_for('index') }}" {% if active=='home' %}aria-current="page"{% endif %}>Home</a></li>
+        <li><a href="{{ url_for('about') }}" {% if active=='about' %}aria-current="page"{% endif %}>About</a></li>
+        <li><a href="{{ url_for('resume') }}" {% if active=='resume' %}aria-current="page"{% endif %}>Resume</a></li>
+        <li><a href="{{ url_for('projects') }}" {% if active=='projects' %}aria-current="page"{% endif %}>Projects</a></li>
+        <li><a href="{{ url_for('contact') }}" {% if active=='contact' %}aria-current="page"{% endif %}>Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  {% block content %}{% endblock %}
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="small">© {{ 2025 }} Nina Kern</div>
+  </div>
+</footer>
+</body>
+</html>

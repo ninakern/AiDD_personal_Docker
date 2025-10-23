@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card">
+  <h2>Contact</h2>
+  <p class="small">Email: <a href="mailto:nekern@iu.edu">nekern@iu.edu</a> · LinkedIn: <a href="https://www.linkedin.com/in/Ninakern28" target="_blank" rel="noopener">linkedin.com/in/Ninakern28</a> · GitHub: <a href="https://github.com/" target="_blank" rel="noopener">github.com/</a></p>
+  <form id="contact-form" method="post" action="{{ url_for('submit_contact') }}" novalidate>
+    <label for="first_name">First Name</label>
+    <input id="first_name" name="first_name" type="text" required>
+    <div id="err-first" class="error">Please enter your first name.</div>
+
+    <label for="last_name">Last Name</label>
+    <input id="last_name" name="last_name" type="text" required>
+    <div id="err-last" class="error">Please enter your last name.</div>
+
+    <label for="email">Email Address</label>
+    <input id="email" name="email" type="email" required>
+    <div id="err-email" class="error">Please enter a valid email address.</div>
+
+    <label for="password">Password</label>
+    <input id="password" name="password" type="password" minlength="8" required>
+    <div id="err-passlen" class="error">Password must be at least 8 characters.</div>
+
+    <label for="confirm_password">Confirm Password</label>
+    <input id="confirm_password" name="confirm_password" type="password" minlength="8" required>
+    <div id="err-passmatch" class="error">Passwords must match.</div>
+
+    <p class="help">We won’t store your data for this demo assignment; the form just validates and redirects.</p>
+    <button class="btn" type="submit">Send</button>
+  </form>
+</section>
+{% endblock %}

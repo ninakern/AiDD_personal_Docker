@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card">
+  <h2>Hi, I’m Nina, MSIS student and ethical-tech enthusiast.</h2>
+  <p>Writer, learner, and technology enthusiast exploring the future of innovation through legal and ethical lenses. Passionate about governance, AI ethics, and helping shape technology that serves people, not the other way around.</p>
+  <div class="grid cols-2">
+    <div>
+      <img src="{{ url_for('static', filename='images/Headshot.png') }}" alt="Silhouette placeholder for Nina's portrait">
+    </div>
+    <div>
+      <p class="small">This site is a living portfolio: coursework, projects, and experiments. Pull up a chair.</p>
+      <button id="confetti-toggle" class="btn" type="button">UNLEASH ENDLESS CONFETTI</button>
+      <hr class="spooky">
+      <h3>What kind of hat are you?</h3>
+      <p class="small">Press the button and discover your hat personality.</p>
+      <button id="hat-btn" class="btn" type="button">Reveal my hat</button>
+      <p id="hat-output" aria-live="polite" style="margin-top:.75rem;"></p>
+    </div>
+  </div>
+</section>
+{% endblock %}

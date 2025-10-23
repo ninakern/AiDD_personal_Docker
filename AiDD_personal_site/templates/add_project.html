@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card">
+    <h2>Add New Project</h2>
+    
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="alert alert-{{ category }}">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+    
+    <form id="project-form" method="post" action="{{ url_for('add_project') }}" novalidate>
+        <label for="title">Project Title</label>
+        <input id="title" name="title" type="text" required 
+               value="{{ form_data.get('title', '') }}">
+        <div id="err-title" class="error">Please enter a project title.</div>
+
+        <label for="description">Description</label>
+        <textarea id="description" name="description" required rows="4">{{ form_data.get('description', '') }}</textarea>
+        <div id="err-description" class="error">Please enter a project description.</div>
+
+        <label for="image_filename">Image Filename</label>
+        <input id="image_filename" name="image_filename" type="text" required
+               value="{{ form_data.get('image_filename', '') }}">
+        <div id="err-image" class="error">Please enter the image filename (e.g., project1.jpg).</div>
+        <p class="help">Note: Make sure to upload your image to the static/images folder first.</p>
+
+        <button class="btn" type="submit">Add Project</button>
+    </form>
+    
+    <p style="margin-top: 20px;">
+        <a href="{{ url_for('projects') }}" class="btn btn-secondary">Back to Projects</a>
+    </p>
+</section>
+{% endblock %}

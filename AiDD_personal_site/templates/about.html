@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card">
+  <h2>About Me</h2>
+  <p>I’m an MSIS student at Indiana University (Kelley School of Business) focused on technology risk, data ethics, and human‑centered software. Outside work, you’ll find me writing, climbing, and composing little melodies on guitar or piano.</p>
+  <div class="grid cols-2">
+    <div>
+      <img src="{{ url_for('static', filename='images/Headshot.png') }}" alt="Silhouette placeholder for Nina's portrait">
+    </div>
+    <div>
+      <h3>Interests & Goals</h3>
+      <ul>
+        <li>Ethical tech & AI governance</li>
+        <li>Product strategy for focus‑friendly tools</li>
+        <li>Data visualization & analysis</li>
+      </ul>
+      <p class="small">Want the longer story? <a href="{{ url_for('resume') }}">See my resume</a>.</p>
+    </div>
+  </div>
+</section>
+{% endblock %}
